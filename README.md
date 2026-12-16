@@ -20,6 +20,13 @@ pip install insta360-flow-pro2
 For just the command-line tool, `pipx install insta360-flow-pro2` or run it without
 installing: `uvx insta360-flow-pro2 scan`.
 
+On a Mac, the command-line tool is also on Homebrew:
+
+```sh
+brew tap utkinnyc/insta360-flow-pro2 https://github.com/utkinnyc/insta360-flow-pro2
+brew install insta360-flow-pro2
+```
+
 Before connecting, **close the Insta360 app or turn off Bluetooth on the phone**: the gimbal
 accepts one connection at a time. No pairing is needed. On macOS, the terminal app needs
 Bluetooth permission the first time.
@@ -156,7 +163,9 @@ The tests use a fake BLE client and never touch Bluetooth.
 2. Tag and push: `git tag v0.1.1 && git push origin v0.1.1`.
 
 The [publish workflow](https://github.com/utkinnyc/insta360-flow-pro2/blob/main/.github/workflows/publish.yml) runs the tests, builds the wheel and
-sdist, uploads them to PyPI and attaches them to a GitHub release.
+sdist, uploads them to PyPI, attaches them to a GitHub release and points the
+[Homebrew formula](https://github.com/utkinnyc/insta360-flow-pro2/blob/main/Formula/insta360-flow-pro2.rb)
+at the new version.
 
 ## License
 

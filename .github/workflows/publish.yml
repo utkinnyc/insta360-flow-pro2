@@ -57,3 +57,26 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --generate-notes --title "$GITHUB_REF_NAME"
+
+  homebrew:
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Point the Homebrew formula at the new release
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          for i in $(seq 1 30); do
+            json=$(curl -sf "https://pypi.org/pypi/insta360-flow-pro2/$v/json") && break
+            sleep 10
+          done
+          test -n "$json" || { echo "PyPI never listed $v"; exit 1; }
+          echo "$json" | python3 tools/bump_formula.py Formula/insta360-flow-pro2.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Homebrew: insta360-flow-pro2 $v" || exit 0
+          git push origin HEAD:main
