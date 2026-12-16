@@ -20,10 +20,12 @@ pip install insta360-flow-pro2
 For just the command-line tool, `pipx install insta360-flow-pro2` or run it without
 installing: `uvx insta360-flow-pro2 scan`.
 
-On a Mac, the command-line tool is also on Homebrew:
+On a Mac, the command-line tool is also on Homebrew (`brew trust` is Homebrew's one-time
+opt-in for formulae outside homebrew-core):
 
 ```sh
 brew tap utkinnyc/insta360-flow-pro2 https://github.com/utkinnyc/insta360-flow-pro2
+brew trust --formula utkinnyc/insta360-flow-pro2/insta360-flow-pro2
 brew install insta360-flow-pro2
 ```
 
