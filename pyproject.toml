@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insta360-flow-pro2"
+dynamic = ["version"]
+description = "Async Python library and CLI for the Insta360 Flow 2 Pro gimbal over Bluetooth LE"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["bleak>=0.22"]
+keywords = ["insta360", "flow", "gimbal", "bluetooth", "ble"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Framework :: AsyncIO",
+    "Topic :: Multimedia :: Video :: Capture",
+    "Private :: Do Not Upload",
+]
+
+[project.scripts]
+insta360-flow-pro2 = "insta360_flow_pro2.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "insta360_flow_pro2.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+insta360_flow_pro2 = ["py.typed"]
