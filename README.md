@@ -5,27 +5,20 @@ gimbal over Bluetooth LE: scan, read status and angles, listen to the physical b
 and drive joystick, recenter and zoom.
 
 It is not affiliated with or endorsed by Insta360. The Bluetooth protocol is documented in
-[docs/PROTOCOL.md](docs/PROTOCOL.md).
+[docs/PROTOCOL.md](https://github.com/utkinnyc/insta360-flow-pro2/blob/main/docs/PROTOCOL.md).
 
 - Python 3.10 or newer, one dependency: [bleak](https://github.com/hbldh/bleak)
 - Importing the package never scans, connects or moves the gimbal
 - Tested offline with simulated Bluetooth devices. Earlier protocol measurements used firmware 5.75.47.
 
-## Install (private)
-
-This package is not on PyPI. Install it from the private Git repository you have access
-to, or from a local clone:
+## Install
 
 ```sh
-# from a local clone
-python -m venv .venv && source .venv/bin/activate
-pip install .
-
-# or straight from the private repository (needs your Git credentials)
-pip install "git+ssh://git@github.com/utkinnyc/insta360-flow-pro2.git"
+pip install insta360-flow-pro2
 ```
 
-Use `pip install -e .` while developing.
+For just the command-line tool, `pipx install insta360-flow-pro2` or run it without
+installing: `uvx insta360-flow-pro2 scan`.
 
 Before connecting, **close the Insta360 app or turn off Bluetooth on the phone**: the gimbal
 accepts one connection at a time. No pairing is needed. On macOS, the terminal app needs
@@ -141,7 +134,9 @@ first replies after connecting can be all zero.
 ## Development
 
 ```sh
-PYTHONPATH=src python -B -m unittest discover -s tests -v
+git clone https://github.com/utkinnyc/insta360-flow-pro2 && cd insta360-flow-pro2
+pip install -e .
+python -B -m unittest discover -s tests -v
 ```
 
 The tests use a fake BLE client and never touch Bluetooth.
@@ -153,4 +148,16 @@ The tests use a fake BLE client and never touch Bluetooth.
   send them with `flow.send()` at your own risk.
 - `zoom(scale)` sends the zoom-scale command; what the gimbal does with it depends on
   firmware.
-- This standalone package still needs a live gimbal test. Earlier measurements are in [the protocol notes](docs/PROTOCOL.md).
+- This standalone package still needs a live gimbal test. Earlier measurements are in [the protocol notes](https://github.com/utkinnyc/insta360-flow-pro2/blob/main/docs/PROTOCOL.md).
+
+## Releasing
+
+1. Bump `__version__` in `src/insta360_flow_pro2/__init__.py` and commit.
+2. Tag and push: `git tag v0.1.1 && git push origin v0.1.1`.
+
+The [publish workflow](https://github.com/utkinnyc/insta360-flow-pro2/blob/main/.github/workflows/publish.yml) runs the tests, builds the wheel and
+sdist, uploads them to PyPI and attaches them to a GitHub release.
+
+## License
+
+MIT. See [LICENSE](https://github.com/utkinnyc/insta360-flow-pro2/blob/main/LICENSE). Not affiliated with or endorsed by Insta360.
